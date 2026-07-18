@@ -1,0 +1,287 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "accounts_worksense_ai_project_resource_name": {
+      "type": "String"
+    }
+  },
+  "resources": [
+    {
+      "apiVersion": "2026-05-01",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "kind": "AIServices",
+      "location": "eastus2",
+      "name": "[parameters('accounts_worksense_ai_project_resource_name')]",
+      "properties": {
+        "allowProjectManagement": true,
+        "apiProperties": {},
+        "associatedProjects": [
+          "worksense-ai-project"
+        ],
+        "customSubDomainName": "[parameters('accounts_worksense_ai_project_resource_name')]",
+        "defaultProject": "worksense-ai-project",
+        "disableLocalAuth": false,
+        "networkAcls": {
+          "defaultAction": "Allow",
+          "ipRules": [],
+          "virtualNetworkRules": []
+        },
+        "publicNetworkAccess": "Enabled"
+      },
+      "sku": {
+        "name": "S0"
+      },
+      "type": "Microsoft.CognitiveServices/accounts"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_worksense_ai_project_resource_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_worksense_ai_project_resource_name'), '/Default')]",
+      "properties": {
+        "state": "Disabled"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/defenderForAISettings"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_worksense_ai_project_resource_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_worksense_ai_project_resource_name'), '/claude-sonnet-4-6')]",
+      "properties": {
+        "currentCapacity": 250,
+        "deploymentState": "Running",
+        "model": {
+          "format": "Anthropic",
+          "name": "claude-sonnet-4-6",
+          "version": "1"
+        },
+        "raiPolicyName": "Microsoft.DefaultV2",
+        "versionUpgradeOption": "OnceNewDefaultVersionAvailable"
+      },
+      "sku": {
+        "capacity": 250,
+        "name": "GlobalStandard"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/deployments"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_worksense_ai_project_resource_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_worksense_ai_project_resource_name'), '/gpt-4o')]",
+      "properties": {
+        "currentCapacity": 23195,
+        "deploymentState": "Running",
+        "model": {
+          "format": "OpenAI",
+          "name": "gpt-4o",
+          "version": "2024-11-20"
+        },
+        "raiPolicyName": "Microsoft.DefaultV2",
+        "versionUpgradeOption": "OnceNewDefaultVersionAvailable"
+      },
+      "sku": {
+        "capacity": 23195,
+        "name": "GlobalStandard"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/deployments"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_worksense_ai_project_resource_name'))]"
+      ],
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "kind": "AIServices",
+      "location": "eastus2",
+      "name": "[concat(parameters('accounts_worksense_ai_project_resource_name'), '/worksense-ai-project')]",
+      "properties": {},
+      "type": "Microsoft.CognitiveServices/accounts/projects"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_worksense_ai_project_resource_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_worksense_ai_project_resource_name'), '/Microsoft.Default')]",
+      "properties": {
+        "contentFilters": [
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          }
+        ],
+        "mode": "Blocking"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/raiPolicies"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_worksense_ai_project_resource_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_worksense_ai_project_resource_name'), '/Microsoft.DefaultV2')]",
+      "properties": {
+        "contentFilters": [
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Jailbreak",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Protected Material Text",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": false,
+            "enabled": true,
+            "name": "Protected Material Code",
+            "source": "Completion"
+          }
+        ],
+        "mode": "Blocking"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/raiPolicies"
+    }
+  ],
+  "variables": {}
+}

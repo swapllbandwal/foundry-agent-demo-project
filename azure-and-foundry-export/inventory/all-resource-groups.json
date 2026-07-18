@@ -1,0 +1,79 @@
+[
+  {
+    "id": "/subscriptions/86b0e0df-9233-47e6-ab4d-eefacb4f1535/resourceGroups/rg-swap-ai-vision-project",
+    "location": "eastus2",
+    "managedBy": null,
+    "name": "rg-swap-ai-vision-project",
+    "properties": {
+      "provisioningState": "Succeeded"
+    },
+    "tags": null,
+    "type": "Microsoft.Resources/resourceGroups"
+  },
+  {
+    "id": "/subscriptions/86b0e0df-9233-47e6-ab4d-eefacb4f1535/resourceGroups/rg-worksense-ai-project",
+    "location": "eastus2",
+    "managedBy": null,
+    "name": "rg-worksense-ai-project",
+    "properties": {
+      "provisioningState": "Succeeded"
+    },
+    "tags": null,
+    "type": "Microsoft.Resources/resourceGroups"
+  },
+  {
+    "id": "/subscriptions/86b0e0df-9233-47e6-ab4d-eefacb4f1535/resourceGroups/rg-foundry-hosted-agentframework-demos",
+    "location": "eastus2",
+    "managedBy": null,
+    "name": "rg-foundry-hosted-agentframework-demos",
+    "properties": {
+      "provisioningState": "Succeeded"
+    },
+    "tags": {},
+    "type": "Microsoft.Resources/resourceGroups"
+  },
+  {
+    "id": "/subscriptions/86b0e0df-9233-47e6-ab4d-eefacb4f1535/resourceGroups/rg-foundry-iq-series",
+    "location": "eastus2",
+    "managedBy": null,
+    "name": "rg-foundry-iq-series",
+    "properties": {
+      "provisioningState": "Succeeded"
+    },
+    "tags": null,
+    "type": "Microsoft.Resources/resourceGroups"
+  },
+  {
+    "id": "/subscriptions/86b0e0df-9233-47e6-ab4d-eefacb4f1535/resourceGroups/foundry-iq-series-rg",
+    "location": "eastus2",
+    "managedBy": null,
+    "name": "foundry-iq-series-rg",
+    "properties": {
+      "provisioningState": "Succeeded"
+    },
+    "tags": null,
+    "type": "Microsoft.Resources/resourceGroups"
+  },
+  {
+    "id": "/subscriptions/86b0e0df-9233-47e6-ab4d-eefacb4f1535/resourceGroups/rg-foundry-agent-demo-project",
+    "location": "eastus2",
+    "managedBy": null,
+    "name": "rg-foundry-agent-demo-project",
+    "properties": {
+      "provisioningState": "Succeeded"
+    },
+    "tags": {},
+    "type": "Microsoft.Resources/resourceGroups"
+  },
+  {
+    "id": "/subscriptions/86b0e0df-9233-47e6-ab4d-eefacb4f1535/resourceGroups/rg-azure-sre-agent",
+    "location": "eastus2",
+    "managedBy": null,
+    "name": "rg-azure-sre-agent",
+    "properties": {
+      "provisioningState": "Succeeded"
+    },
+    "tags": {},
+    "type": "Microsoft.Resources/resourceGroups"
+  }
+]

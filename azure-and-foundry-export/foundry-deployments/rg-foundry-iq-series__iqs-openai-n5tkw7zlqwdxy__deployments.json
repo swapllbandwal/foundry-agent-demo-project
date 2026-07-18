@@ -1,0 +1,79 @@
+[
+  {
+    "etag": "\"ad4cc54c-f2ae-4b5f-a90d-c7c9fc9244c6\"",
+    "id": "/subscriptions/86b0e0df-9233-47e6-ab4d-eefacb4f1535/resourceGroups/rg-foundry-iq-series/providers/Microsoft.CognitiveServices/accounts/iqs-openai-n5tkw7zlqwdxy/deployments/text-embedding-3-large",
+    "name": "text-embedding-3-large",
+    "properties": {
+      "callRateLimit": null,
+      "capabilities": {
+        "area": "US",
+        "embeddings": "true",
+        "embeddingsMaxInputs": "2048"
+      },
+      "model": {
+        "callRateLimit": null,
+        "format": "OpenAI",
+        "name": "text-embedding-3-large",
+        "version": "1"
+      },
+      "provisioningState": "Succeeded",
+      "raiPolicyName": "Microsoft.Default",
+      "scaleSettings": {
+        "activeCapacity": null,
+        "capacity": 30,
+        "scaleType": "Standard"
+      }
+    },
+    "resourceGroup": "rg-foundry-iq-series",
+    "systemData": {
+      "createdAt": "2026-05-30T13:25:47.757031+00:00",
+      "createdBy": "shweta.bandwal@outlook.com",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-05-30T13:25:47.757031+00:00",
+      "lastModifiedBy": "shweta.bandwal@outlook.com",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.CognitiveServices/accounts/deployments"
+  },
+  {
+    "etag": "\"7ad9f3f0-d273-4572-9427-c87e36bba486\"",
+    "id": "/subscriptions/86b0e0df-9233-47e6-ab4d-eefacb4f1535/resourceGroups/rg-foundry-iq-series/providers/Microsoft.CognitiveServices/accounts/iqs-openai-n5tkw7zlqwdxy/deployments/gpt-4o-mini",
+    "name": "gpt-4o-mini",
+    "properties": {
+      "callRateLimit": null,
+      "capabilities": {
+        "agentsV2": "true",
+        "area": "US",
+        "assistants": "true",
+        "chatCompletion": "true",
+        "jsonObjectResponse": "true",
+        "maxContextToken": "128000",
+        "maxOutputToken": "16384",
+        "responses": "true"
+      },
+      "model": {
+        "callRateLimit": null,
+        "format": "OpenAI",
+        "name": "gpt-4o-mini",
+        "version": "2024-07-18"
+      },
+      "provisioningState": "Succeeded",
+      "raiPolicyName": "Microsoft.Default",
+      "scaleSettings": {
+        "activeCapacity": null,
+        "capacity": 30,
+        "scaleType": "Standard"
+      }
+    },
+    "resourceGroup": "rg-foundry-iq-series",
+    "systemData": {
+      "createdAt": "2026-05-30T13:25:48.585173+00:00",
+      "createdBy": "shweta.bandwal@outlook.com",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-05-30T13:25:48.585173+00:00",
+      "lastModifiedBy": "shweta.bandwal@outlook.com",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.CognitiveServices/accounts/deployments"
+  }
+]

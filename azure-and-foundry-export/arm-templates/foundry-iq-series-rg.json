@@ -1,0 +1,693 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "accounts_iqs_ai_p2uahxsk26ulc_name": {
+      "type": "String"
+    },
+    "accounts_iqs_openai_p2uahxsk26ulc_name": {
+      "type": "String"
+    },
+    "storageAccounts_iqsstorp2uahxsk26ulc_name": {
+      "type": "String"
+    },
+    "userAssignedIdentities_iqs_seed_p2uahxsk26ulc_name": {
+      "type": "String"
+    }
+  },
+  "resources": [
+    {
+      "apiVersion": "2026-05-01",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "kind": "AIServices",
+      "location": "eastus2",
+      "name": "[parameters('accounts_iqs_ai_p2uahxsk26ulc_name')]",
+      "properties": {
+        "allowProjectManagement": true,
+        "apiProperties": {},
+        "associatedProjects": [
+          "iqs-project"
+        ],
+        "customSubDomainName": "[parameters('accounts_iqs_ai_p2uahxsk26ulc_name')]",
+        "defaultProject": "iqs-project",
+        "disableLocalAuth": false,
+        "networkAcls": {
+          "defaultAction": "Allow"
+        },
+        "publicNetworkAccess": "Enabled"
+      },
+      "sku": {
+        "name": "S0"
+      },
+      "type": "Microsoft.CognitiveServices/accounts"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "kind": "OpenAI",
+      "location": "eastus2",
+      "name": "[parameters('accounts_iqs_openai_p2uahxsk26ulc_name')]",
+      "properties": {
+        "allowProjectManagement": false,
+        "apiProperties": {},
+        "customSubDomainName": "[parameters('accounts_iqs_openai_p2uahxsk26ulc_name')]",
+        "disableLocalAuth": false,
+        "networkAcls": {
+          "defaultAction": "Allow"
+        },
+        "publicNetworkAccess": "Enabled"
+      },
+      "sku": {
+        "name": "S0"
+      },
+      "type": "Microsoft.CognitiveServices/accounts"
+    },
+    {
+      "apiVersion": "2025-05-31-preview",
+      "location": "eastus2",
+      "name": "[parameters('userAssignedIdentities_iqs_seed_p2uahxsk26ulc_name')]",
+      "properties": {
+        "assignmentRestrictions": {
+          "providers": []
+        },
+        "isolationScope": "None"
+      },
+      "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "kind": "StorageV2",
+      "location": "eastus2",
+      "name": "[parameters('storageAccounts_iqsstorp2uahxsk26ulc_name')]",
+      "properties": {
+        "accessTier": "Hot",
+        "allowBlobPublicAccess": false,
+        "allowCrossTenantReplication": false,
+        "encryption": {
+          "keySource": "Microsoft.Storage",
+          "services": {
+            "blob": {
+              "enabled": true,
+              "keyType": "Account"
+            },
+            "file": {
+              "enabled": true,
+              "keyType": "Account"
+            }
+          }
+        },
+        "minimumTlsVersion": "TLS1_2",
+        "networkAcls": {
+          "bypass": "None",
+          "defaultAction": "Allow",
+          "ipRules": [],
+          "ipv6Rules": [],
+          "virtualNetworkRules": []
+        },
+        "supportsHttpsTrafficOnly": true
+      },
+      "sku": {
+        "name": "Standard_LRS",
+        "tier": "Standard"
+      },
+      "type": "Microsoft.Storage/storageAccounts"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_iqs_ai_p2uahxsk26ulc_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_iqs_ai_p2uahxsk26ulc_name'), '/Default')]",
+      "properties": {
+        "state": "Disabled"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/defenderForAISettings"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_iqs_openai_p2uahxsk26ulc_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_iqs_openai_p2uahxsk26ulc_name'), '/Default')]",
+      "properties": {
+        "state": "Disabled"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/defenderForAISettings"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_iqs_ai_p2uahxsk26ulc_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_iqs_ai_p2uahxsk26ulc_name'), '/gpt-4o-mini')]",
+      "properties": {
+        "currentCapacity": 30,
+        "deploymentState": "Running",
+        "model": {
+          "format": "OpenAI",
+          "name": "gpt-4o-mini",
+          "version": "2024-07-18"
+        },
+        "raiPolicyName": "Microsoft.Default",
+        "versionUpgradeOption": "OnceNewDefaultVersionAvailable"
+      },
+      "sku": {
+        "capacity": 30,
+        "name": "GlobalStandard"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/deployments"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_iqs_openai_p2uahxsk26ulc_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_iqs_openai_p2uahxsk26ulc_name'), '/gpt-4o-mini')]",
+      "properties": {
+        "currentCapacity": 30,
+        "deploymentState": "Running",
+        "model": {
+          "format": "OpenAI",
+          "name": "gpt-4o-mini",
+          "version": "2024-07-18"
+        },
+        "raiPolicyName": "Microsoft.Default",
+        "versionUpgradeOption": "OnceNewDefaultVersionAvailable"
+      },
+      "sku": {
+        "capacity": 30,
+        "name": "GlobalStandard"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/deployments"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_iqs_ai_p2uahxsk26ulc_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_iqs_ai_p2uahxsk26ulc_name'), '/text-embedding-3-large')]",
+      "properties": {
+        "currentCapacity": 30,
+        "deploymentState": "Running",
+        "model": {
+          "format": "OpenAI",
+          "name": "text-embedding-3-large",
+          "version": "1"
+        },
+        "raiPolicyName": "Microsoft.Default",
+        "versionUpgradeOption": "OnceNewDefaultVersionAvailable"
+      },
+      "sku": {
+        "capacity": 30,
+        "name": "Standard"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/deployments"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_iqs_openai_p2uahxsk26ulc_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_iqs_openai_p2uahxsk26ulc_name'), '/text-embedding-3-large')]",
+      "properties": {
+        "currentCapacity": 30,
+        "deploymentState": "Running",
+        "model": {
+          "format": "OpenAI",
+          "name": "text-embedding-3-large",
+          "version": "1"
+        },
+        "raiPolicyName": "Microsoft.Default",
+        "versionUpgradeOption": "OnceNewDefaultVersionAvailable"
+      },
+      "sku": {
+        "capacity": 30,
+        "name": "Standard"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/deployments"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_iqs_ai_p2uahxsk26ulc_name'))]"
+      ],
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "kind": "AIServices",
+      "location": "eastus2",
+      "name": "[concat(parameters('accounts_iqs_ai_p2uahxsk26ulc_name'), '/iqs-project')]",
+      "properties": {
+        "description": "Project for running the IQ Series cookbooks",
+        "displayName": "IQ Series Foundry Project"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/projects"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_iqs_ai_p2uahxsk26ulc_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_iqs_ai_p2uahxsk26ulc_name'), '/Microsoft.Default')]",
+      "properties": {
+        "contentFilters": [
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          }
+        ],
+        "mode": "Blocking"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/raiPolicies"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_iqs_openai_p2uahxsk26ulc_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_iqs_openai_p2uahxsk26ulc_name'), '/Microsoft.Default')]",
+      "properties": {
+        "contentFilters": [
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          }
+        ],
+        "mode": "Blocking"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/raiPolicies"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_iqs_ai_p2uahxsk26ulc_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_iqs_ai_p2uahxsk26ulc_name'), '/Microsoft.DefaultV2')]",
+      "properties": {
+        "contentFilters": [
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Jailbreak",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Protected Material Text",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": false,
+            "enabled": true,
+            "name": "Protected Material Code",
+            "source": "Completion"
+          }
+        ],
+        "mode": "Blocking"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/raiPolicies"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_iqs_openai_p2uahxsk26ulc_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_iqs_openai_p2uahxsk26ulc_name'), '/Microsoft.DefaultV2')]",
+      "properties": {
+        "contentFilters": [
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Jailbreak",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Protected Material Text",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": false,
+            "enabled": true,
+            "name": "Protected Material Code",
+            "source": "Completion"
+          }
+        ],
+        "mode": "Blocking"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/raiPolicies"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_iqsstorp2uahxsk26ulc_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_iqsstorp2uahxsk26ulc_name'), '/default')]",
+      "properties": {
+        "cors": {
+          "corsRules": []
+        },
+        "deleteRetentionPolicy": {
+          "allowPermanentDelete": false,
+          "enabled": false
+        },
+        "staticWebsite": {
+          "enabled": false
+        }
+      },
+      "sku": {
+        "name": "Standard_LRS",
+        "tier": "Standard"
+      },
+      "type": "Microsoft.Storage/storageAccounts/blobServices"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_iqsstorp2uahxsk26ulc_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_iqsstorp2uahxsk26ulc_name'), '/default')]",
+      "properties": {
+        "cors": {
+          "corsRules": []
+        },
+        "protocolSettings": {
+          "smb": {}
+        },
+        "shareDeleteRetentionPolicy": {
+          "days": 7,
+          "enabled": true
+        }
+      },
+      "sku": {
+        "name": "Standard_LRS",
+        "tier": "Standard"
+      },
+      "type": "Microsoft.Storage/storageAccounts/fileServices"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_iqsstorp2uahxsk26ulc_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_iqsstorp2uahxsk26ulc_name'), '/default')]",
+      "properties": {
+        "cors": {
+          "corsRules": []
+        }
+      },
+      "type": "Microsoft.Storage/storageAccounts/queueServices"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_iqsstorp2uahxsk26ulc_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_iqsstorp2uahxsk26ulc_name'), '/default')]",
+      "properties": {
+        "cors": {
+          "corsRules": []
+        }
+      },
+      "type": "Microsoft.Storage/storageAccounts/tableServices"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices', parameters('storageAccounts_iqsstorp2uahxsk26ulc_name'), 'default')]",
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_iqsstorp2uahxsk26ulc_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_iqsstorp2uahxsk26ulc_name'), '/default/product-manuals')]",
+      "properties": {
+        "defaultEncryptionScope": "$account-encryption-key",
+        "denyEncryptionScopeOverride": false,
+        "immutableStorageWithVersioning": {
+          "enabled": false
+        },
+        "publicAccess": "None"
+      },
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers"
+    }
+  ],
+  "variables": {}
+}

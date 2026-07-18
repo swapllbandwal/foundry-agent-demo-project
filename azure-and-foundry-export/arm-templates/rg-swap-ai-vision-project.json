@@ -1,0 +1,810 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "accounts_computer_vision_service_swap_name": {
+      "type": "String"
+    },
+    "accounts_swap_ai_vision_project_resource_name": {
+      "type": "String"
+    },
+    "accounts_swap_custom_vision_svc_name": {
+      "type": "String"
+    },
+    "serverfarms_logicapp_260048_plan_name": {
+      "type": "String"
+    },
+    "sites_logicapp_260048_name": {
+      "type": "String"
+    },
+    "storageAccounts_logicapp260048263729_name": {
+      "type": "String"
+    }
+  },
+  "resources": [
+    {
+      "apiVersion": "2026-05-01",
+      "identity": {
+        "type": "None"
+      },
+      "kind": "ComputerVision",
+      "location": "eastus",
+      "name": "[parameters('accounts_computer_vision_service_swap_name')]",
+      "properties": {
+        "allowProjectManagement": false,
+        "customSubDomainName": "[parameters('accounts_computer_vision_service_swap_name')]",
+        "networkAcls": {
+          "defaultAction": "Allow",
+          "ipRules": [],
+          "virtualNetworkRules": []
+        },
+        "publicNetworkAccess": "Enabled"
+      },
+      "sku": {
+        "name": "F0"
+      },
+      "type": "Microsoft.CognitiveServices/accounts"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "kind": "AIServices",
+      "location": "eastus2",
+      "name": "[parameters('accounts_swap_ai_vision_project_resource_name')]",
+      "properties": {
+        "allowProjectManagement": true,
+        "apiProperties": {},
+        "associatedProjects": [
+          "swap-ai-vision-project"
+        ],
+        "customSubDomainName": "[parameters('accounts_swap_ai_vision_project_resource_name')]",
+        "defaultProject": "swap-ai-vision-project",
+        "disableLocalAuth": false,
+        "networkAcls": {
+          "defaultAction": "Allow",
+          "ipRules": [],
+          "virtualNetworkRules": []
+        },
+        "publicNetworkAccess": "Enabled"
+      },
+      "sku": {
+        "name": "S0"
+      },
+      "type": "Microsoft.CognitiveServices/accounts"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "kind": "CustomVision.Prediction",
+      "location": "eastus",
+      "name": "[parameters('accounts_swap_custom_vision_svc_name')]",
+      "properties": {
+        "allowProjectManagement": false,
+        "customSubDomainName": "[parameters('accounts_swap_custom_vision_svc_name')]",
+        "networkAcls": {
+          "defaultAction": "Allow",
+          "ipRules": [],
+          "virtualNetworkRules": []
+        },
+        "publicNetworkAccess": "Enabled"
+      },
+      "sku": {
+        "name": "F0"
+      },
+      "type": "Microsoft.CognitiveServices/accounts"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "kind": "Storage",
+      "location": "eastus2",
+      "name": "[parameters('storageAccounts_logicapp260048263729_name')]",
+      "properties": {
+        "allowBlobPublicAccess": false,
+        "allowCrossTenantReplication": false,
+        "allowSharedKeyAccess": true,
+        "defaultToOAuthAuthentication": true,
+        "encryption": {
+          "keySource": "Microsoft.Storage",
+          "services": {
+            "blob": {
+              "enabled": true,
+              "keyType": "Account"
+            },
+            "file": {
+              "enabled": true,
+              "keyType": "Account"
+            }
+          }
+        },
+        "minimumTlsVersion": "TLS1_2",
+        "networkAcls": {
+          "bypass": "None",
+          "defaultAction": "Allow",
+          "ipRules": [],
+          "ipv6Rules": [],
+          "virtualNetworkRules": []
+        },
+        "publicNetworkAccess": "Enabled",
+        "supportsHttpsTrafficOnly": true
+      },
+      "sku": {
+        "name": "Standard_LRS",
+        "tier": "Standard"
+      },
+      "type": "Microsoft.Storage/storageAccounts"
+    },
+    {
+      "apiVersion": "2024-11-01",
+      "kind": "elastic",
+      "location": "East US 2",
+      "name": "[parameters('serverfarms_logicapp_260048_plan_name')]",
+      "properties": {
+        "asyncScalingEnabled": false,
+        "elasticScaleEnabled": true,
+        "hyperV": false,
+        "isSpot": true,
+        "isXenon": false,
+        "maximumElasticWorkerCount": 20,
+        "perSiteScaling": false,
+        "reserved": false,
+        "targetWorkerCount": 0,
+        "targetWorkerSizeId": 0,
+        "zoneRedundant": false
+      },
+      "sku": {
+        "capacity": 1,
+        "family": "WS",
+        "name": "WS1",
+        "size": "WS1",
+        "tier": "WorkflowStandard"
+      },
+      "type": "Microsoft.Web/serverfarms"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_swap_ai_vision_project_resource_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_swap_ai_vision_project_resource_name'), '/Default')]",
+      "properties": {
+        "state": "Disabled"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/defenderForAISettings"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_swap_ai_vision_project_resource_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_swap_ai_vision_project_resource_name'), '/gpt-5')]",
+      "properties": {
+        "currentCapacity": 6160,
+        "deploymentState": "Running",
+        "model": {
+          "format": "OpenAI",
+          "name": "gpt-5",
+          "version": "2025-08-07"
+        },
+        "raiPolicyName": "Microsoft.DefaultV2",
+        "versionUpgradeOption": "OnceNewDefaultVersionAvailable"
+      },
+      "sku": {
+        "capacity": 6160,
+        "name": "GlobalStandard"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/deployments"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_swap_ai_vision_project_resource_name'))]"
+      ],
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "kind": "AIServices",
+      "location": "eastus2",
+      "name": "[concat(parameters('accounts_swap_ai_vision_project_resource_name'), '/swap-ai-vision-project')]",
+      "properties": {},
+      "type": "Microsoft.CognitiveServices/accounts/projects"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_swap_ai_vision_project_resource_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_swap_ai_vision_project_resource_name'), '/Microsoft.Default')]",
+      "properties": {
+        "contentFilters": [
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          }
+        ],
+        "mode": "Blocking"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/raiPolicies"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_swap_ai_vision_project_resource_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_swap_ai_vision_project_resource_name'), '/Microsoft.DefaultV2')]",
+      "properties": {
+        "contentFilters": [
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Jailbreak",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Protected Material Text",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": false,
+            "enabled": true,
+            "name": "Protected Material Code",
+            "source": "Completion"
+          }
+        ],
+        "mode": "Blocking"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/raiPolicies"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_logicapp260048263729_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_logicapp260048263729_name'), '/default')]",
+      "properties": {
+        "cors": {
+          "corsRules": []
+        },
+        "deleteRetentionPolicy": {
+          "allowPermanentDelete": false,
+          "enabled": false
+        }
+      },
+      "sku": {
+        "name": "Standard_LRS",
+        "tier": "Standard"
+      },
+      "type": "Microsoft.Storage/storageAccounts/blobServices"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_logicapp260048263729_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_logicapp260048263729_name'), '/default')]",
+      "properties": {
+        "cors": {
+          "corsRules": []
+        },
+        "protocolSettings": {
+          "smb": {}
+        },
+        "shareDeleteRetentionPolicy": {
+          "days": 7,
+          "enabled": true
+        }
+      },
+      "sku": {
+        "name": "Standard_LRS",
+        "tier": "Standard"
+      },
+      "type": "Microsoft.Storage/storageAccounts/fileServices"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_logicapp260048263729_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_logicapp260048263729_name'), '/default')]",
+      "properties": {
+        "cors": {
+          "corsRules": []
+        }
+      },
+      "type": "Microsoft.Storage/storageAccounts/queueServices"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_logicapp260048263729_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_logicapp260048263729_name'), '/default')]",
+      "properties": {
+        "cors": {
+          "corsRules": []
+        }
+      },
+      "type": "Microsoft.Storage/storageAccounts/tableServices"
+    },
+    {
+      "apiVersion": "2024-11-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/serverfarms', parameters('serverfarms_logicapp_260048_plan_name'))]"
+      ],
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "kind": "functionapp,workflowapp,limitedworkflowapp",
+      "location": "East US 2",
+      "name": "[parameters('sites_logicapp_260048_name')]",
+      "properties": {
+        "clientAffinityEnabled": false,
+        "clientAffinityProxyEnabled": false,
+        "clientCertEnabled": false,
+        "clientCertMode": "Required",
+        "containerSize": 1536,
+        "customDomainVerificationId": "C8E76F67C44A0CB3C2981B310790469D30A0ED723D749F3A5954B76BDB5BB14D",
+        "dailyMemoryTimeQuota": 0,
+        "dnsConfiguration": {},
+        "enabled": true,
+        "endToEndEncryptionEnabled": false,
+        "hostNameSslStates": [
+          {
+            "hostType": "Standard",
+            "name": "[concat(parameters('sites_logicapp_260048_name'), '.azurewebsites.net')]",
+            "sslState": "Disabled"
+          },
+          {
+            "hostType": "Repository",
+            "name": "[concat(parameters('sites_logicapp_260048_name'), '.scm.azurewebsites.net')]",
+            "sslState": "Disabled"
+          }
+        ],
+        "hostNamesDisabled": false,
+        "httpsOnly": true,
+        "hyperV": false,
+        "ipMode": "IPv4",
+        "isXenon": false,
+        "keyVaultReferenceIdentity": "SystemAssigned",
+        "outboundVnetRouting": {
+          "allTraffic": false,
+          "applicationTraffic": false,
+          "backupRestoreTraffic": false,
+          "contentShareTraffic": false,
+          "imagePullTraffic": false
+        },
+        "publicNetworkAccess": "Enabled",
+        "redundancyMode": "None",
+        "reserved": false,
+        "scmSiteAlsoStopped": false,
+        "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', parameters('serverfarms_logicapp_260048_plan_name'))]",
+        "siteConfig": {
+          "acrUseManagedIdentityCreds": false,
+          "alwaysOn": false,
+          "functionAppScaleLimit": 0,
+          "http20Enabled": false,
+          "minimumElasticInstanceCount": 1,
+          "numberOfWorkers": 1
+        },
+        "storageAccountRequired": false
+      },
+      "type": "Microsoft.Web/sites"
+    },
+    {
+      "apiVersion": "2024-11-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', parameters('sites_logicapp_260048_name'))]"
+      ],
+      "location": "East US 2",
+      "name": "[concat(parameters('sites_logicapp_260048_name'), '/ftp')]",
+      "properties": {
+        "allow": false
+      },
+      "type": "Microsoft.Web/sites/basicPublishingCredentialsPolicies"
+    },
+    {
+      "apiVersion": "2024-11-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', parameters('sites_logicapp_260048_name'))]"
+      ],
+      "location": "East US 2",
+      "name": "[concat(parameters('sites_logicapp_260048_name'), '/scm')]",
+      "properties": {
+        "allow": false
+      },
+      "type": "Microsoft.Web/sites/basicPublishingCredentialsPolicies"
+    },
+    {
+      "apiVersion": "2024-11-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', parameters('sites_logicapp_260048_name'))]"
+      ],
+      "location": "East US 2",
+      "name": "[concat(parameters('sites_logicapp_260048_name'), '/web')]",
+      "properties": {
+        "acrUseManagedIdentityCreds": false,
+        "alwaysOn": false,
+        "autoHealEnabled": false,
+        "azureStorageAccounts": {},
+        "cors": {
+          "supportCredentials": false
+        },
+        "defaultDocuments": [
+          "Default.htm",
+          "Default.html",
+          "Default.asp",
+          "index.htm",
+          "index.html",
+          "iisstart.htm",
+          "default.aspx",
+          "index.php"
+        ],
+        "detailedErrorLoggingEnabled": false,
+        "experiments": {
+          "rampUpRules": []
+        },
+        "ftpsState": "FtpsOnly",
+        "functionAppScaleLimit": 0,
+        "functionsRuntimeScaleMonitoringEnabled": true,
+        "http20Enabled": false,
+        "http20ProxyFlag": 0,
+        "httpLoggingEnabled": false,
+        "ipSecurityRestrictions": [
+          {
+            "action": "Allow",
+            "description": "Allow all access",
+            "ipAddress": "Any",
+            "name": "Allow all",
+            "priority": 2147483647
+          }
+        ],
+        "loadBalancing": "LeastRequests",
+        "localMySqlEnabled": false,
+        "logsDirectorySizeLimit": 35,
+        "managedPipelineMode": "Integrated",
+        "managedServiceIdentityId": 126444,
+        "minTlsVersion": "1.2",
+        "minimumElasticInstanceCount": 1,
+        "netFrameworkVersion": "v6.0",
+        "numberOfWorkers": 1,
+        "preWarmedInstanceCount": 1,
+        "publicNetworkAccess": "Enabled",
+        "publishingUsername": "REDACTED",
+        "remoteDebuggingEnabled": false,
+        "requestTracingEnabled": false,
+        "scmIpSecurityRestrictions": [
+          {
+            "action": "Allow",
+            "description": "Allow all access",
+            "ipAddress": "Any",
+            "name": "Allow all",
+            "priority": 2147483647
+          }
+        ],
+        "scmIpSecurityRestrictionsUseMain": false,
+        "scmMinTlsVersion": "1.2",
+        "scmType": "None",
+        "use32BitWorkerProcess": false,
+        "virtualApplications": [
+          {
+            "physicalPath": "site\\wwwroot",
+            "preloadEnabled": false,
+            "virtualPath": "/"
+          }
+        ],
+        "vnetPrivatePortsCount": 0,
+        "vnetRouteAllEnabled": false,
+        "webSocketsEnabled": false
+      },
+      "type": "Microsoft.Web/sites/config"
+    },
+    {
+      "apiVersion": "2024-11-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', parameters('sites_logicapp_260048_name'))]"
+      ],
+      "location": "East US 2",
+      "name": "[concat(parameters('sites_logicapp_260048_name'), '/', parameters('sites_logicapp_260048_name'), '.azurewebsites.net')]",
+      "properties": {
+        "hostNameType": "Verified",
+        "siteName": "logicapp-260048"
+      },
+      "type": "Microsoft.Web/sites/hostNameBindings"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_swap_ai_vision_project_resource_name'))]",
+        "[resourceId('Microsoft.Web/sites', parameters('sites_logicapp_260048_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_swap_ai_vision_project_resource_name'), '/logicapp260048')]",
+      "properties": {
+        "category": "RemoteTool",
+        "isSharedToAll": false,
+        "metadata": {
+          "ARMID": "[resourceId('Microsoft.Web/sites', parameters('sites_logicapp_260048_name'))]",
+          "type": "logic_app"
+        },
+        "peRequirement": "NotRequired",
+        "peStatus": "NotApplicable",
+        "sharedUserList": [],
+        "target": "_",
+        "useWorkspaceManagedIdentity": false
+      },
+      "type": "Microsoft.CognitiveServices/accounts/connections"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices', parameters('storageAccounts_logicapp260048263729_name'), 'default')]",
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_logicapp260048263729_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_logicapp260048263729_name'), '/default/azure-webjobs-hosts')]",
+      "properties": {
+        "defaultEncryptionScope": "$account-encryption-key",
+        "denyEncryptionScopeOverride": false,
+        "immutableStorageWithVersioning": {
+          "enabled": false
+        },
+        "publicAccess": "None"
+      },
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices', parameters('storageAccounts_logicapp260048263729_name'), 'default')]",
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_logicapp260048263729_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_logicapp260048263729_name'), '/default/azure-webjobs-secrets')]",
+      "properties": {
+        "defaultEncryptionScope": "$account-encryption-key",
+        "denyEncryptionScopeOverride": false,
+        "immutableStorageWithVersioning": {
+          "enabled": false
+        },
+        "publicAccess": "None"
+      },
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts/fileServices', parameters('storageAccounts_logicapp260048263729_name'), 'default')]",
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_logicapp260048263729_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_logicapp260048263729_name'), '/default/logicapp-260048ebvexz')]",
+      "properties": {
+        "accessTier": "TransactionOptimized",
+        "enabledProtocols": "SMB",
+        "shareQuota": 102400
+      },
+      "type": "Microsoft.Storage/storageAccounts/fileServices/shares"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts/queueServices', parameters('storageAccounts_logicapp260048263729_name'), 'default')]",
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_logicapp260048263729_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_logicapp260048263729_name'), '/default/flow417666dec2e5e8bjobtriggers00')]",
+      "properties": {
+        "metadata": {}
+      },
+      "type": "Microsoft.Storage/storageAccounts/queueServices/queues"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts/tableServices', parameters('storageAccounts_logicapp260048263729_name'), 'default')]",
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_logicapp260048263729_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_logicapp260048263729_name'), '/default/AzureFunctionsScaleMetrics202607')]",
+      "properties": {},
+      "type": "Microsoft.Storage/storageAccounts/tableServices/tables"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts/tableServices', parameters('storageAccounts_logicapp260048263729_name'), 'default')]",
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_logicapp260048263729_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_logicapp260048263729_name'), '/default/flow417666dec2e5e8bappinsights')]",
+      "properties": {},
+      "type": "Microsoft.Storage/storageAccounts/tableServices/tables"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts/tableServices', parameters('storageAccounts_logicapp260048263729_name'), 'default')]",
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_logicapp260048263729_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_logicapp260048263729_name'), '/default/flow417666dec2e5e8bflowsubscriptions')]",
+      "properties": {},
+      "type": "Microsoft.Storage/storageAccounts/tableServices/tables"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts/tableServices', parameters('storageAccounts_logicapp260048263729_name'), 'default')]",
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_logicapp260048263729_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_logicapp260048263729_name'), '/default/flow417666dec2e5e8bjobdefinitions')]",
+      "properties": {},
+      "type": "Microsoft.Storage/storageAccounts/tableServices/tables"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts/tableServices', parameters('storageAccounts_logicapp260048263729_name'), 'default')]",
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_logicapp260048263729_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_logicapp260048263729_name'), '/default/flow417666dec2e5e8bmcpserverkeys')]",
+      "properties": {},
+      "type": "Microsoft.Storage/storageAccounts/tableServices/tables"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts/tableServices', parameters('storageAccounts_logicapp260048263729_name'), 'default')]",
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_logicapp260048263729_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_logicapp260048263729_name'), '/default/flow417666dec2e5e8broleinstances')]",
+      "properties": {},
+      "type": "Microsoft.Storage/storageAccounts/tableServices/tables"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts/projects', parameters('accounts_swap_ai_vision_project_resource_name'), 'swap-ai-vision-project')]",
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_swap_ai_vision_project_resource_name'))]",
+        "[resourceId('Microsoft.Web/sites', parameters('sites_logicapp_260048_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_swap_ai_vision_project_resource_name'), '/swap-ai-vision-project/logicapp260048')]",
+      "properties": {
+        "category": "RemoteTool",
+        "isSharedToAll": false,
+        "metadata": {
+          "ARMID": "[resourceId('Microsoft.Web/sites', parameters('sites_logicapp_260048_name'))]",
+          "type": "logic_app"
+        },
+        "peRequirement": "NotRequired",
+        "peStatus": "NotApplicable",
+        "sharedUserList": [],
+        "target": "_",
+        "useWorkspaceManagedIdentity": false
+      },
+      "type": "Microsoft.CognitiveServices/accounts/projects/connections"
+    }
+  ],
+  "variables": {}
+}

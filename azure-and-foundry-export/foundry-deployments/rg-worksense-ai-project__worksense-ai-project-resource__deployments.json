@@ -1,0 +1,76 @@
+[
+  {
+    "etag": "\"ad0d8e2b-c8b2-48d1-b55f-523754cfb9ae\"",
+    "id": "/subscriptions/86b0e0df-9233-47e6-ab4d-eefacb4f1535/resourceGroups/rg-worksense-ai-project/providers/Microsoft.CognitiveServices/accounts/worksense-ai-project-resource/deployments/claude-sonnet-4-6",
+    "name": "claude-sonnet-4-6",
+    "properties": {
+      "callRateLimit": null,
+      "capabilities": {
+        "agentsV2": "true",
+        "chatCompletion": "true"
+      },
+      "model": {
+        "callRateLimit": null,
+        "format": "Anthropic",
+        "name": "claude-sonnet-4-6",
+        "version": "1"
+      },
+      "provisioningState": "Succeeded",
+      "raiPolicyName": "Microsoft.DefaultV2",
+      "scaleSettings": {
+        "activeCapacity": null,
+        "capacity": 250,
+        "scaleType": "Standard"
+      }
+    },
+    "resourceGroup": "rg-worksense-ai-project",
+    "systemData": {
+      "createdAt": "2026-05-07T18:08:59.201282+00:00",
+      "createdBy": "shweta.bandwal@outlook.com",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-05-07T18:08:59.201282+00:00",
+      "lastModifiedBy": "shweta.bandwal@outlook.com",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.CognitiveServices/accounts/deployments"
+  },
+  {
+    "etag": "\"e82b0a95-1e42-445f-8a69-9218355d2f51\"",
+    "id": "/subscriptions/86b0e0df-9233-47e6-ab4d-eefacb4f1535/resourceGroups/rg-worksense-ai-project/providers/Microsoft.CognitiveServices/accounts/worksense-ai-project-resource/deployments/gpt-4o",
+    "name": "gpt-4o",
+    "properties": {
+      "callRateLimit": null,
+      "capabilities": {
+        "agentsV2": "true",
+        "area": "US",
+        "assistants": "true",
+        "chatCompletion": "true",
+        "jsonSchemaResponse": "true",
+        "responses": "true"
+      },
+      "model": {
+        "callRateLimit": null,
+        "format": "OpenAI",
+        "name": "gpt-4o",
+        "version": "2024-11-20"
+      },
+      "provisioningState": "Succeeded",
+      "raiPolicyName": "Microsoft.DefaultV2",
+      "scaleSettings": {
+        "activeCapacity": null,
+        "capacity": 23195,
+        "scaleType": "Standard"
+      }
+    },
+    "resourceGroup": "rg-worksense-ai-project",
+    "systemData": {
+      "createdAt": "2026-05-07T18:44:31.165883+00:00",
+      "createdBy": "shweta.bandwal@outlook.com",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-06-01T19:25:37.982423+00:00",
+      "lastModifiedBy": "shweta.bandwal@outlook.com",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.CognitiveServices/accounts/deployments"
+  }
+]

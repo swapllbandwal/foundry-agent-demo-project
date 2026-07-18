@@ -1,0 +1,381 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "accounts_foundry_agent_demo_proj_resource_name": {
+      "type": "String"
+    },
+    "components_foundry_hosted_agentfra_resource_appinsights_externalid": {
+      "type": "String"
+    }
+  },
+  "resources": [
+    {
+      "apiVersion": "2026-05-01",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "kind": "AIServices",
+      "location": "eastus2",
+      "name": "[parameters('accounts_foundry_agent_demo_proj_resource_name')]",
+      "properties": {
+        "allowProjectManagement": true,
+        "apiProperties": {},
+        "associatedProjects": [
+          "foundry-agent-demo-project"
+        ],
+        "customSubDomainName": "[parameters('accounts_foundry_agent_demo_proj_resource_name')]",
+        "defaultProject": "foundry-agent-demo-project",
+        "disableLocalAuth": false,
+        "networkAcls": {
+          "defaultAction": "Allow",
+          "ipRules": [],
+          "virtualNetworkRules": []
+        },
+        "publicNetworkAccess": "Enabled"
+      },
+      "sku": {
+        "name": "S0"
+      },
+      "type": "Microsoft.CognitiveServices/accounts"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_foundry_agent_demo_proj_resource_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_foundry_agent_demo_proj_resource_name'), '/foundry-hosted-agentfra-resource-appinsights-6993')]",
+      "properties": {
+        "authType": "ApiKey",
+        "category": "AppInsights",
+        "isSharedToAll": false,
+        "metadata": {
+          "ApiType": "Azure",
+          "ResourceId": "[parameters('components_foundry_hosted_agentfra_resource_appinsights_externalid')]"
+        },
+        "peRequirement": "NotRequired",
+        "peStatus": "NotApplicable",
+        "sharedUserList": [],
+        "target": "[parameters('components_foundry_hosted_agentfra_resource_appinsights_externalid')]",
+        "useWorkspaceManagedIdentity": false
+      },
+      "type": "Microsoft.CognitiveServices/accounts/connections"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_foundry_agent_demo_proj_resource_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_foundry_agent_demo_proj_resource_name'), '/Default')]",
+      "properties": {
+        "state": "Disabled"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/defenderForAISettings"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_foundry_agent_demo_proj_resource_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_foundry_agent_demo_proj_resource_name'), '/gpt-4.1')]",
+      "properties": {
+        "currentCapacity": 50,
+        "deploymentState": "Running",
+        "model": {
+          "format": "OpenAI",
+          "name": "gpt-4.1",
+          "version": "2025-04-14"
+        },
+        "raiPolicyName": "Microsoft.DefaultV2",
+        "versionUpgradeOption": "OnceNewDefaultVersionAvailable"
+      },
+      "sku": {
+        "capacity": 50,
+        "name": "GlobalStandard"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/deployments"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_foundry_agent_demo_proj_resource_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_foundry_agent_demo_proj_resource_name'), '/gpt-5')]",
+      "properties": {
+        "currentCapacity": 50,
+        "deploymentState": "Running",
+        "model": {
+          "format": "OpenAI",
+          "name": "gpt-5",
+          "version": "2025-08-07"
+        },
+        "raiPolicyName": "Microsoft.DefaultV2",
+        "versionUpgradeOption": "OnceNewDefaultVersionAvailable"
+      },
+      "sku": {
+        "capacity": 50,
+        "name": "GlobalStandard"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/deployments"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_foundry_agent_demo_proj_resource_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_foundry_agent_demo_proj_resource_name'), '/gpt-image-2')]",
+      "properties": {
+        "currentCapacity": 10,
+        "deploymentState": "Running",
+        "model": {
+          "format": "OpenAI",
+          "name": "gpt-image-2",
+          "version": "2026-04-21"
+        },
+        "raiPolicyName": "Microsoft.DefaultV2",
+        "versionUpgradeOption": "OnceNewDefaultVersionAvailable"
+      },
+      "sku": {
+        "capacity": 10,
+        "name": "GlobalStandard"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/deployments"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_foundry_agent_demo_proj_resource_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_foundry_agent_demo_proj_resource_name'), '/text-embedding-3-small')]",
+      "properties": {
+        "currentCapacity": 120,
+        "deploymentState": "Running",
+        "model": {
+          "format": "OpenAI",
+          "name": "text-embedding-3-small",
+          "version": "1"
+        },
+        "raiPolicyName": "Microsoft.DefaultV2",
+        "versionUpgradeOption": "OnceNewDefaultVersionAvailable"
+      },
+      "sku": {
+        "capacity": 120,
+        "name": "Standard"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/deployments"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_foundry_agent_demo_proj_resource_name'))]"
+      ],
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "kind": "AIServices",
+      "location": "eastus2",
+      "name": "[concat(parameters('accounts_foundry_agent_demo_proj_resource_name'), '/foundry-agent-demo-project')]",
+      "properties": {},
+      "type": "Microsoft.CognitiveServices/accounts/projects"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_foundry_agent_demo_proj_resource_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_foundry_agent_demo_proj_resource_name'), '/Microsoft.Default')]",
+      "properties": {
+        "contentFilters": [
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          }
+        ],
+        "mode": "Blocking"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/raiPolicies"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_foundry_agent_demo_proj_resource_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_foundry_agent_demo_proj_resource_name'), '/Microsoft.DefaultV2')]",
+      "properties": {
+        "contentFilters": [
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Hate",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Sexual",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Violence",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Selfharm",
+            "severityThreshold": "Medium",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Jailbreak",
+            "source": "Prompt"
+          },
+          {
+            "action": "NONE",
+            "blocking": true,
+            "enabled": true,
+            "name": "Protected Material Text",
+            "source": "Completion"
+          },
+          {
+            "action": "NONE",
+            "blocking": false,
+            "enabled": true,
+            "name": "Protected Material Code",
+            "source": "Completion"
+          }
+        ],
+        "mode": "Blocking"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/raiPolicies"
+    },
+    {
+      "apiVersion": "2026-05-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts/projects', parameters('accounts_foundry_agent_demo_proj_resource_name'), 'foundry-agent-demo-project')]",
+        "[resourceId('Microsoft.CognitiveServices/accounts', parameters('accounts_foundry_agent_demo_proj_resource_name'))]"
+      ],
+      "name": "[concat(parameters('accounts_foundry_agent_demo_proj_resource_name'), '/foundry-agent-demo-project/foundry-hosted-agentfra-resource-appinsights-6993')]",
+      "properties": {
+        "authType": "ApiKey",
+        "category": "AppInsights",
+        "isSharedToAll": false,
+        "metadata": {
+          "ApiType": "Azure",
+          "ResourceId": "[parameters('components_foundry_hosted_agentfra_resource_appinsights_externalid')]"
+        },
+        "peRequirement": "NotRequired",
+        "peStatus": "NotApplicable",
+        "sharedUserList": [],
+        "target": "[parameters('components_foundry_hosted_agentfra_resource_appinsights_externalid')]",
+        "useWorkspaceManagedIdentity": false
+      },
+      "type": "Microsoft.CognitiveServices/accounts/projects/connections"
+    }
+  ],
+  "variables": {}
+}

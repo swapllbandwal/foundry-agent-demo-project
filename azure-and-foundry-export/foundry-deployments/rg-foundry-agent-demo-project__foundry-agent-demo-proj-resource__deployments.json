@@ -1,0 +1,151 @@
+[
+  {
+    "etag": "\"afabbee7-210b-4e16-abd8-71e3ff10cfbd\"",
+    "id": "/subscriptions/86b0e0df-9233-47e6-ab4d-eefacb4f1535/resourceGroups/rg-foundry-agent-demo-project/providers/Microsoft.CognitiveServices/accounts/foundry-agent-demo-proj-resource/deployments/gpt-4.1",
+    "name": "gpt-4.1",
+    "properties": {
+      "callRateLimit": null,
+      "capabilities": {
+        "agentsV2": "true",
+        "area": "US",
+        "assistants": "true",
+        "chatCompletion": "true",
+        "responses": "true"
+      },
+      "model": {
+        "callRateLimit": null,
+        "format": "OpenAI",
+        "name": "gpt-4.1",
+        "version": "2025-04-14"
+      },
+      "provisioningState": "Succeeded",
+      "raiPolicyName": "Microsoft.DefaultV2",
+      "scaleSettings": {
+        "activeCapacity": null,
+        "capacity": 50,
+        "scaleType": "Standard"
+      }
+    },
+    "resourceGroup": "rg-foundry-agent-demo-project",
+    "systemData": {
+      "createdAt": "2026-05-31T18:04:28.507741+00:00",
+      "createdBy": "shweta.bandwal@outlook.com",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-05-31T18:04:28.507741+00:00",
+      "lastModifiedBy": "shweta.bandwal@outlook.com",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.CognitiveServices/accounts/deployments"
+  },
+  {
+    "etag": "\"6f5d3c23-4151-4e31-9125-052d52ccf80c\"",
+    "id": "/subscriptions/86b0e0df-9233-47e6-ab4d-eefacb4f1535/resourceGroups/rg-foundry-agent-demo-project/providers/Microsoft.CognitiveServices/accounts/foundry-agent-demo-proj-resource/deployments/text-embedding-3-small",
+    "name": "text-embedding-3-small",
+    "properties": {
+      "callRateLimit": null,
+      "capabilities": {
+        "area": "US",
+        "embeddings": "true",
+        "embeddingsMaxInputs": "2048"
+      },
+      "model": {
+        "callRateLimit": null,
+        "format": "OpenAI",
+        "name": "text-embedding-3-small",
+        "version": "1"
+      },
+      "provisioningState": "Succeeded",
+      "raiPolicyName": "Microsoft.DefaultV2",
+      "scaleSettings": {
+        "activeCapacity": null,
+        "capacity": 120,
+        "scaleType": "Standard"
+      }
+    },
+    "resourceGroup": "rg-foundry-agent-demo-project",
+    "systemData": {
+      "createdAt": "2026-05-31T18:04:53.073412+00:00",
+      "createdBy": "shweta.bandwal@outlook.com",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-05-31T18:04:53.073412+00:00",
+      "lastModifiedBy": "shweta.bandwal@outlook.com",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.CognitiveServices/accounts/deployments"
+  },
+  {
+    "etag": "\"c37ee695-7fe7-485f-8b80-76725efb4be4\"",
+    "id": "/subscriptions/86b0e0df-9233-47e6-ab4d-eefacb4f1535/resourceGroups/rg-foundry-agent-demo-project/providers/Microsoft.CognitiveServices/accounts/foundry-agent-demo-proj-resource/deployments/gpt-image-2",
+    "name": "gpt-image-2",
+    "properties": {
+      "callRateLimit": null,
+      "capabilities": {
+        "area": "US",
+        "convo2im": "true",
+        "imageEdits": "true",
+        "imageGenerations": "true"
+      },
+      "model": {
+        "callRateLimit": null,
+        "format": "OpenAI",
+        "name": "gpt-image-2",
+        "version": "2026-04-21"
+      },
+      "provisioningState": "Succeeded",
+      "raiPolicyName": "Microsoft.DefaultV2",
+      "scaleSettings": {
+        "activeCapacity": null,
+        "capacity": 10,
+        "scaleType": "Standard"
+      }
+    },
+    "resourceGroup": "rg-foundry-agent-demo-project",
+    "systemData": {
+      "createdAt": "2026-06-06T08:13:47.255546+00:00",
+      "createdBy": "shweta.bandwal@outlook.com",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-06-06T08:13:47.255546+00:00",
+      "lastModifiedBy": "shweta.bandwal@outlook.com",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.CognitiveServices/accounts/deployments"
+  },
+  {
+    "etag": "\"48ae4f87-dac9-4380-a4b9-5f90441fe240\"",
+    "id": "/subscriptions/86b0e0df-9233-47e6-ab4d-eefacb4f1535/resourceGroups/rg-foundry-agent-demo-project/providers/Microsoft.CognitiveServices/accounts/foundry-agent-demo-proj-resource/deployments/gpt-5",
+    "name": "gpt-5",
+    "properties": {
+      "callRateLimit": null,
+      "capabilities": {
+        "agentsV2": "true",
+        "area": "US",
+        "assistants": "true",
+        "chatCompletion": "true",
+        "responses": "true"
+      },
+      "model": {
+        "callRateLimit": null,
+        "format": "OpenAI",
+        "name": "gpt-5",
+        "version": "2025-08-07"
+      },
+      "provisioningState": "Succeeded",
+      "raiPolicyName": "Microsoft.DefaultV2",
+      "scaleSettings": {
+        "activeCapacity": null,
+        "capacity": 50,
+        "scaleType": "Standard"
+      }
+    },
+    "resourceGroup": "rg-foundry-agent-demo-project",
+    "systemData": {
+      "createdAt": "2026-07-04T13:36:12.227750+00:00",
+      "createdBy": "shweta.bandwal@outlook.com",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-07-04T13:36:12.227750+00:00",
+      "lastModifiedBy": "shweta.bandwal@outlook.com",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.CognitiveServices/accounts/deployments"
+  }
+]

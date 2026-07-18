@@ -1,0 +1,7 @@
+WARNING: Export template operation completed with errors. Some resources were not exported. Please see details for more information.
+ERROR: Could not get resources of the type 'Microsoft.CognitiveServices/accounts/computes'. Resources of this type will not be exported.
+ERROR: Could not get resources of the type 'Microsoft.CognitiveServices/accounts/testRaiExternalSafetyProvider'. Resources of this type will not be exported.
+ERROR: Could not get resources of the type 'Microsoft.CognitiveServices/accounts/projects/workbenches'. Resources of this type will not be exported.
+ERROR: Could not get resources of the type 'Microsoft.OperationalInsights/workspaces/dataSources'. Resources of this type will not be exported.
+ERROR: Could not get resources of the type 'microsoft.insights/components/pricingPlans'. Resources of this type will not be exported.
+ERROR: Could not get resources of the type 'microsoft.insights/components/myanalyticsItems'. Resources of this type will not be exported.

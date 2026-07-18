@@ -1,0 +1,17 @@
+resourceGroup,account,deployment,model,version,format,sku,capacity,raiPolicy
+foundry-iq-series-rg,iqs-ai-p2uahxsk26ulc,text-embedding-3-large,text-embedding-3-large,1,OpenAI,Standard,30,Microsoft.Default
+foundry-iq-series-rg,iqs-ai-p2uahxsk26ulc,gpt-4o-mini,gpt-4o-mini,2024-07-18,OpenAI,Standard,30,Microsoft.Default
+foundry-iq-series-rg,iqs-openai-p2uahxsk26ulc,text-embedding-3-large,text-embedding-3-large,1,OpenAI,Standard,30,Microsoft.Default
+foundry-iq-series-rg,iqs-openai-p2uahxsk26ulc,gpt-4o-mini,gpt-4o-mini,2024-07-18,OpenAI,Standard,30,Microsoft.Default
+rg-foundry-agent-demo-project,foundry-agent-demo-proj-resource,gpt-4.1,gpt-4.1,2025-04-14,OpenAI,Standard,50,Microsoft.DefaultV2
+rg-foundry-agent-demo-project,foundry-agent-demo-proj-resource,text-embedding-3-small,text-embedding-3-small,1,OpenAI,Standard,120,Microsoft.DefaultV2
+rg-foundry-agent-demo-project,foundry-agent-demo-proj-resource,gpt-image-2,gpt-image-2,2026-04-21,OpenAI,Standard,10,Microsoft.DefaultV2
+rg-foundry-agent-demo-project,foundry-agent-demo-proj-resource,gpt-5,gpt-5,2025-08-07,OpenAI,Standard,50,Microsoft.DefaultV2
+rg-foundry-hosted-agentframework-demos,foundry-hosted-agentfra-resource,gpt-5.2,gpt-5.2,2025-12-11,OpenAI,Standard,15000,Microsoft.DefaultV2
+rg-foundry-iq-series,iqs-ai-n5tkw7zlqwdxy,text-embedding-3-large,text-embedding-3-large,1,OpenAI,Standard,30,Microsoft.Default
+rg-foundry-iq-series,iqs-ai-n5tkw7zlqwdxy,gpt-4o-mini,gpt-4o-mini,2024-07-18,OpenAI,Standard,30,Microsoft.Default
+rg-foundry-iq-series,iqs-openai-n5tkw7zlqwdxy,text-embedding-3-large,text-embedding-3-large,1,OpenAI,Standard,30,Microsoft.Default
+rg-foundry-iq-series,iqs-openai-n5tkw7zlqwdxy,gpt-4o-mini,gpt-4o-mini,2024-07-18,OpenAI,Standard,30,Microsoft.Default
+rg-swap-ai-vision-project,swap-ai-vision-project-resource,gpt-5,gpt-5,2025-08-07,OpenAI,Standard,6160,Microsoft.DefaultV2
+rg-worksense-ai-project,worksense-ai-project-resource,claude-sonnet-4-6,claude-sonnet-4-6,1,Anthropic,Standard,250,Microsoft.DefaultV2
+rg-worksense-ai-project,worksense-ai-project-resource,gpt-4o,gpt-4o,2024-11-20,OpenAI,Standard,23195,Microsoft.DefaultV2
